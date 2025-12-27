@@ -1,33 +1,28 @@
-### 1. READ: List all products
-GET http://localhost:8080/api/products
-
-### 2. CREATE: Add a new product (A Gaming Mouse)
+### 1. ADMIN TEST: Create Product (Should Work)
 POST http://localhost:8080/api/products
 Content-Type: application/json
+Authorization: Basic admin admin123
 
 {
-  "sku": "LOGITECH-G502",
-  "name": "Logitech G502 Hero",
-  "price": 50.00,
-  "description": "High performance gaming mouse",
-  "initialStock": 20
+  "sku": "SECURE-LAPTOP",
+  "name": "Secured Laptop",
+  "price": 1500.00,
+  "description": "Only admins can add this",
+  "initialStock": 5
 }
 
-### 3. READ (Again): Verify the Mouse was added
-GET http://localhost:8080/api/products
-
-### 4. UPDATE: Change the price
-PUT http://localhost:8080/api/products/LOGITECH-G502
+### 2. STAFF TEST: Try to Create Product (Should FAIL - 403 Forbidden)
+POST http://localhost:8080/api/products
 Content-Type: application/json
+Authorization: Basic staff staff123
 
 {
-  "name": "Logitech G502 Hero (Updated)",
-  "price": 79.99,
-  "description": "Price updated via API"
+  "sku": "HACKER-MOUSE",
+  "name": "Hacked Item",
+  "price": 0.99,
+  "initialStock": 100
 }
 
-### 5. DELETE: Remove the Mouse
-DELETE http://localhost:8080/api/products/LOGITECH-G502
-
-### 6. READ (Final): Verify it is gone
+### 3. STAFF TEST: View Products (Should Work)
 GET http://localhost:8080/api/products
+Authorization: Basic staff staff123
